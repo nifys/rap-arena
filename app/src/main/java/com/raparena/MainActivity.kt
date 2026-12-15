@@ -113,7 +113,7 @@ class MainActivity : ComponentActivity() {
                     onSurface = White
                 )
             ) {
-                App(recordPermission)
+                App { permission -> recordPermission.launch(permission) }
             }
         }
     }
@@ -294,8 +294,8 @@ fun BattleScreen(mode: String, store: ProfileStore, requestMic: (String) -> Unit
                         focusedTextColor = White, unfocusedTextColor = White
                     )
                 )
-                Row(Modifier.fillMaxWidth(), verticalArrangement = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = {
                         requestMic(Manifest.permission.RECORD_AUDIO)
                         if (!recording) {
@@ -405,9 +405,10 @@ fun Waveform(active: Boolean) {
                 Offset(i * size.width / 31, size.height / 2 + h), 3f)
         }
     }
+}
 
-    @Composable
-    fun LocalLobby(store: ProfileStore, onBack: () -> Unit) {
+@Composable
+fun LocalLobby(store: ProfileStore, onBack: () -> Unit) {
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         val network = remember { LocalBattleNetwork() }
