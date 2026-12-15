@@ -116,6 +116,7 @@ class MainActivity : ComponentActivity() {
                 App { permission -> recordPermission.launch(permission) }
             }
         }
+        }
 
 @Composable
 fun App(requestMic: (String) -> Unit) {
