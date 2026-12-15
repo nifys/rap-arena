@@ -626,3 +626,4 @@ fun LocalLobby(store: ProfileStore, onBack: () -> Unit) {
             }
         }
     }
+}
