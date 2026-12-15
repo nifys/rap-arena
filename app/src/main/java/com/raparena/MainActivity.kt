@@ -116,8 +116,6 @@ class MainActivity : ComponentActivity() {
                 App { permission -> recordPermission.launch(permission) }
             }
         }
-    }
-}
 
 @Composable
 fun App(requestMic: (String) -> Unit) {
@@ -628,4 +626,3 @@ fun LocalLobby(store: ProfileStore, onBack: () -> Unit) {
             }
         }
     }
-}
